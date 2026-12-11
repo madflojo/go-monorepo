@@ -13,6 +13,10 @@ import (
 )
 
 func TestMakeTargetsCheckRootModule(t *testing.T) {
+	makePath, err := exec.LookPath("make")
+	if err != nil {
+		t.Skipf("Makefile fixtures require make: %v", err)
+	}
 	makefile, err := os.ReadFile("Makefile")
 	if err != nil {
 		t.Fatal(err)
@@ -58,7 +62,7 @@ func TestMakeTargetsCheckRootModule(t *testing.T) {
 			}
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()
-			cmd := exec.CommandContext(ctx, "make", tt.target, "COMPONENTS=")
+			cmd := exec.CommandContext(ctx, makePath, tt.target, "COMPONENTS=")
 			// Bound output draining when a child retains the pipes after make exits.
 			cmd.WaitDelay = 5 * time.Second
 			cmd.Dir = dir
