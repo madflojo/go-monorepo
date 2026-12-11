@@ -2,9 +2,11 @@ package monorepo
 
 import (
 	"context"
+	"go/build"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -36,6 +38,10 @@ func TestMakeTargetsCheckRootModule(t *testing.T) {
 		tt := tt // The template supports Go 1.21 loop semantics.
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
+			// Darwin supports the race detector without cgo.
+			if tt.target == "tests" && runtime.GOOS != "darwin" && !build.Default.CgoEnabled {
+				t.Skip("make tests requires cgo for the race detector on this platform")
+			}
 			dir := t.TempDir()
 			files := map[string][]byte{
 				"Makefile": makefile,
