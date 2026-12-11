@@ -66,7 +66,8 @@ func TestMakeTargetsCheckRootModule(t *testing.T) {
 			// Bound output draining when a child retains the pipes after make exits.
 			cmd.WaitDelay = 5 * time.Second
 			cmd.Dir = dir
-			cmd.Env = append(os.Environ(), "GOWORK=off", "GOTOOLCHAIN=local")
+			// Parent test-selection flags must not suppress the fixture tests.
+			cmd.Env = append(os.Environ(), "GOWORK=off", "GOTOOLCHAIN=local", "GOFLAGS=")
 			output, err := cmd.CombinedOutput()
 			if ctx.Err() != nil {
 				t.Fatalf("make %s timed out: %s", tt.target, output)
