@@ -1,4 +1,4 @@
-package monorepo
+package makefiletest
 
 import (
 	"context"
@@ -17,7 +17,7 @@ func TestMakeTargetsCheckRootModule(t *testing.T) {
 	if err != nil {
 		t.Skipf("Makefile fixtures require make: %v", err)
 	}
-	makefile, err := os.ReadFile("Makefile")
+	makefile, err := os.ReadFile("../../Makefile")
 	if err != nil {
 		t.Fatal(err)
 	}
