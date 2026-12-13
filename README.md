@@ -14,7 +14,7 @@ A starter template for Go monorepos, including:
 2. Update the `COMPONENTS` variable in the root Makefile to include your submodules.
 3. Adjust the `packages` section in `.release-please-config.json` to reflect your modules.
 4. Update directory paths and commit message prefixes in `.github/dependabot.yml` as needed.
-5. Customize `.github/COMMIT_CONVENTION.md` to list your preferred scopes.
+5. Customize `COMMIT_CONVENTION.md` to list your preferred scopes.
 
 ## Usage
 
