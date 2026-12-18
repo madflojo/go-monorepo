@@ -9,6 +9,19 @@ on:
   pull_request:
 
 jobs:
+  makefile-regressions:
+    name: Makefile regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.21'
+      - name: Check template build and test targets
+        env:
+          CGO_ENABLED: '1'
+        run: go test -v ./.github/tests
+
   generate-matrix:
     name: Generate matrix for tests
     runs-on: ubuntu-latest
