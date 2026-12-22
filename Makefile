@@ -7,6 +7,11 @@ COMPONENTS = modulea moduleb
 # Run tests for all modules
 tests:
 	@echo "Running tests for all modules..."
+	@packages=$$(go list -race ./...) || exit 1; \
+	if [ -n "$$packages" ]; then \
+		go test -v -race -covermode=atomic -coverprofile=coverage.out ./... && \
+		go tool cover -func=coverage.out; \
+	fi
 	@for dir in $(COMPONENTS); do \
 		$(MAKE) -C $$dir tests || exit 1; \
 	done
@@ -21,6 +26,7 @@ benchmarks:
 # Build all modules
 build:
 	@echo "Building all modules..."
+	go build ./...
 	@for dir in $(COMPONENTS); do \
 		$(MAKE) -C $$dir build || exit 1; \
 	done
