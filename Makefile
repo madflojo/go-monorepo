@@ -7,8 +7,11 @@ COMPONENTS = modulea moduleb
 # Run tests for all modules
 tests:
 	@echo "Running tests for all modules..."
-	go test -v -race -covermode=atomic -coverprofile=coverage.out ./...
-	@go tool cover -func=coverage.out
+	@packages=$$(go list -race ./...) || exit 1; \
+	if [ -n "$$packages" ]; then \
+		go test -v -race -covermode=atomic -coverprofile=coverage.out ./... && \
+		go tool cover -func=coverage.out; \
+	fi
 	@for dir in $(COMPONENTS); do \
 		$(MAKE) -C $$dir tests || exit 1; \
 	done
